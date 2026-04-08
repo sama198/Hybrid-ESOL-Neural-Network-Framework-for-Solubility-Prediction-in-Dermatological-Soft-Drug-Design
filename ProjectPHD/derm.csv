@@ -1,0 +1,24 @@
+api_name,api_smiles,excipient_name,excipient_smiles,excipient_smiles_kind,label,evidence,notes
+Hydrocortisone,CC12CCC3C(CCC4=CC(=O)C=C[C@@]43C)C1CCC2(O)C(=O)CO,Propylene glycol,CC(O)CO,defined_small_molecule,2,literature,good solubility enhancer
+Hydrocortisone,CC12CCC3C(CCC4=CC(=O)C=C[C@@]43C)C1CCC2(O)C(=O)CO,Water,O,defined_small_molecule,1,estimated,low solubility
+Hydrocortisone,CC12CCC3C(CCC4=CC(=O)C=C[C@@]43C)C1CCC2(O)C(=O)CO,Caprylic/Capric Triglyceride,CCCCCCCC(=O)OCC(COC(=O)CCCCCCC)OC(=O)CCCCCCC,representative_structure,2,literature,lipophilic compatibility using representative MCT triglyceride structure
+Diclofenac,O=C(O)Cc1ccccc1Nc1c(Cl)cccc1Cl,Water,O,defined_small_molecule,1,literature,low solubility salt dependent
+Diclofenac,O=C(O)Cc1ccccc1Nc1c(Cl)cccc1Cl,Poloxamer 407,,polymer_or_mixture,2,literature,micellar solubilization; no single exact SMILES
+Salicylic acid,O=C(O)c1ccccc1O,Ethanol,CCO,defined_small_molecule,2,literature,high solubility
+Salicylic acid,O=C(O)c1ccccc1O,Water,O,defined_small_molecule,1,literature,limited solubility
+Benzoyl peroxide,O=C(OOC(=O)c1ccccc1)c1ccccc1,Water,O,defined_small_molecule,0,literature,unstable hydrolysis
+Benzoyl peroxide,O=C(OOC(=O)c1ccccc1)c1ccccc1,Isopropyl myristate,CCCCCCCCCCCCCC(=O)OC(C)C,defined_small_molecule,2,literature,lipophilic compatibility
+Adapalene,CC1=Cc2ccccc2C(=CC(=Cc2c(C)cc(C)c3ccccc23)C(=O)O)C=C1,Water,O,defined_small_molecule,0,estimated,highly lipophilic
+Adapalene,CC1=Cc2ccccc2C(=CC(=Cc2c(C)cc(C)c3ccccc23)C(=O)O)C=C1,Caprylic/Capric Triglyceride,CCCCCCCC(=O)OCC(COC(=O)CCCCCCC)OC(=O)CCCCCCC,representative_structure,2,literature,oil soluble using representative MCT triglyceride structure
+Tretinoin,CC(C=CC1=C(C)CCCC1(C)C)=CC=CC(C)=CC(=O)O,Ethanol,CCO,defined_small_molecule,1,literature,stable enough for solvent use but light sensitive
+Tretinoin,CC(C=CC1=C(C)CCCC1(C)C)=CC=CC(C)=CC(=O)O,Polysorbate 80,,polymer_or_mixture,2,literature,improves dispersion; no single exact SMILES
+Clindamycin,CCC1NC(c2ccccc2Cl)C(OC2OC(SC)C(N(C)C)C(O)C2O)C(C)O1,Water,O,defined_small_molecule,2,literature,water soluble salt form caveat
+Clindamycin,CCC1NC(c2ccccc2Cl)C(OC2OC(SC)C(N(C)C)C(O)C2O)C(C)O1,Caprylic/Capric Triglyceride,CCCCCCCC(=O)OCC(COC(=O)CCCCCCC)OC(=O)CCCCCCC,representative_structure,0,estimated,hydrophilic mismatch using representative MCT triglyceride structure
+Urea,NC(N)=O,Water,O,defined_small_molecule,2,literature,fully soluble
+Urea,NC(N)=O,Isopropyl myristate,CCCCCCCCCCCCCC(=O)OC(C)C,defined_small_molecule,0,estimated,not soluble in oils
+Niacinamide,NC(=O)c1ccncc1,Water,O,defined_small_molecule,2,literature,high solubility
+Niacinamide,NC(=O)c1ccncc1,Glycerin,OCC(O)CO,defined_small_molecule,2,literature,compatible humectant system
+Ketoconazole,CC(=O)N1CCN(C[C@@H](COc2cccc(-n3cncn3)c2)Oc2ccccc2Cl)CC1,Water,O,defined_small_molecule,0,literature,poor solubility
+Ketoconazole,CC(=O)N1CCN(C[C@@H](COc2cccc(-n3cncn3)c2)Oc2ccccc2Cl)CC1,Propylene glycol,CC(O)CO,defined_small_molecule,2,literature,enhanced solubility
+Ketoconazole,CC(=O)N1CCN(C[C@@H](COc2cccc(-n3cncn3)c2)Oc2ccccc2Cl)CC1,Polysorbate 80,,polymer_or_mixture,2,literature,solubilized system; no single exact SMILES
+
