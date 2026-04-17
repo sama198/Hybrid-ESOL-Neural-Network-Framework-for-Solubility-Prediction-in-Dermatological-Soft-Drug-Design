@@ -1,0 +1,11 @@
+compound_name,smiles
+Diclofenac,O=C(O)Cc1ccccc1Nc1c(Cl)cccc1Cl
+Tretinoin,CC(C=CC1=C(C)CCCC1(C)C)=CC=CC(C)=CC(=O)O
+Hydrocortisone,CC12CCC3C(C1CCC2(O)C(=O)CO)CCC4=CC(=O)C=CC34C
+Ketoconazole,CC(=O)N1CCN(C[C@@H](COc2cccc(-n3cncn3)c2)Oc2ccccc2Cl)CC1
+Salicylic acid,O=C(O)c1ccccc1O
+Adapalene,CC1=Cc2ccccc2C(=CC(=Cc2c(C)cc(C)c3ccccc23)C(=O)O)C=C1
+Clindamycin,CCC1NC(c2ccccc2Cl)C(OC2OC(SC)C(N(C)C)C(O)C2O)C(C)O1
+Mometasone furoate,C[C@]12C[C@@H](Cl)[C@H]3[C@@H](CCC4=CC(=O)C=C[C@]43C)[C@@H]1CC[C@]2(OC(C)=O)C(=O)CCl
+Betamethasone-17-valerate,CCCCC(=O)O[C@H]1C[C@H]2[C@@H]3CCC4=CC(=O)C=C[C@]4(C)[C@H]3[C@@H](F)[C@H]2[C@@]1(C)C(=O)CO
+Diclofenac ethyl ester,CCOC(=O)Cc1ccccc1Nc1c(Cl)cccc1Cl

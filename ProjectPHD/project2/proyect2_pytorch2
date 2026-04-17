@@ -1,0 +1,135 @@
+# ===============================
+# CONFIG (STABLE)
+# ===============================
+K_FEATURES = 60
+HIDDEN_DIM = 256
+N_BLOCKS = 4
+DROPOUT = 0.2
+
+LR_PRETRAIN = 5e-4
+LR_FINETUNE = 1e-4
+
+EPOCHS_PRE = 300
+EPOCHS_FINE = 150
+ES_PATIENCE = 40
+
+CORRECTION_LIMIT = 1.0
+
+
+def compute_domain_weights(smiles_list, ref_smiles, logS=None):
+    ref_fps = [_MFPGEN.GetFingerprint(Chem.MolFromSmiles(s))
+               for s in ref_smiles]
+
+    weights = []
+    for i, smi in enumerate(smiles_list):
+        mol = Chem.MolFromSmiles(smi)
+        if mol is None:
+            weights.append(0.5)
+            continue
+
+        fp = _MFPGEN.GetFingerprint(mol)
+        sim = max(DataStructs.BulkTanimotoSimilarity(fp, ref_fps), default=0.0)
+
+        w = 0.5 + (2.5 - 0.5) * sim
+
+        if logS is not None and logS[i] < -4:
+            w += 0.5
+
+        weights.append(min(w, 3.0))
+
+    return np.array(weights, dtype=np.float32)
+
+
+class FeatureAttention(nn.Module):
+    def __init__(self, input_dim):
+        super().__init__()
+        self.log_scale = nn.Parameter(torch.ones(input_dim))
+
+    def forward(self, x):
+        return x * (2.0 * torch.sigmoid(self.log_scale))
+
+
+class ResidualBlock(nn.Module):
+    def __init__(self, dim, dropout):
+        super().__init__()
+        self.block = nn.Sequential(
+            nn.Linear(dim, dim),
+            nn.BatchNorm1d(dim),
+            nn.GELU(),
+            nn.Dropout(dropout),
+            nn.Linear(dim, dim),
+            nn.BatchNorm1d(dim),
+        )
+
+    def forward(self, x):
+        return F.gelu(x + self.block(x))
+
+
+class ResidualSolubilityMLP(nn.Module):
+    def __init__(self, input_dim):
+        super().__init__()
+
+        self.attention = FeatureAttention(input_dim)
+
+        self.input_layer = nn.Sequential(
+            nn.Linear(input_dim, 256),
+            nn.BatchNorm1d(256),
+            nn.GELU(),
+        )
+
+        self.blocks = nn.Sequential(*[
+            ResidualBlock(256, 0.2) for _ in range(4)
+        ])
+
+        self.head = nn.Sequential(
+            nn.Linear(256, 64),
+            nn.GELU(),
+            nn.Linear(64, 1)
+        )
+
+    def forward(self, x):
+        x = self.attention(x)
+        x = self.input_layer(x)
+        x = self.blocks(x)
+
+        correction = self.head(x)
+        return torch.tanh(correction) * 1.0
+
+
+def loss_fn(pred, target):
+    base = F.huber_loss(pred, target, delta=1.0)
+
+    # penalize large corrections
+    penalty = 0.1 * torch.mean(pred ** 2)
+
+    return base + penalty
+
+
+def train_one_epoch(model, loader, optimizer, device):
+    model.train()
+    total_loss = 0
+
+    for X, y in loader:
+        X, y = X.to(device), y.to(device)
+
+        optimizer.zero_grad()
+
+        pred = model(X)
+
+        loss = loss_fn(pred, y)
+
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        optimizer.step()
+
+        total_loss += loss.item()
+
+    return total_loss / len(loader)
+
+
+# model predicts correction → we ADD ESOL
+pred_logS = esol_pred + correction
+torch.save(model.state_dict(), "derm_model_weights.pth")
+joblib.dump(selector, "derm_selector.pkl")
+joblib.dump(scaler, "derm_scaler.pkl")
+joblib.dump(list(sel_cols), "derm_selected_columns.pkl")
